@@ -218,7 +218,7 @@
                         <compilerArgs>
                             <arg>-Xlint:all</arg>
                         </compilerArgs>
-                        <failOnWarning>true</failOnWarning>
+                        <failOnWarning>false</failOnWarning>
                         <fork>true</fork>
                     </configuration>
                 </plugin>

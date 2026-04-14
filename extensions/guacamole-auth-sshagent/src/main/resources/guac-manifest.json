@@ -1,0 +1,12 @@
+{
+
+    "guacamoleVersion" : "1.5.3",
+
+    "name"      : "SSH Agent Authentication",
+    "namespace" : "sshagent",
+
+    "authProviders" : [
+        "org.apache.guacamole.auth.sshagent.SSHAgentAuthenticationProvider"
+    ]
+
+}

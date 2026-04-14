@@ -27,6 +27,7 @@ import javax.websocket.server.ServerContainer;
 import javax.websocket.server.ServerEndpointConfig;
 import org.apache.guacamole.tunnel.TunnelLoader;
 import org.apache.guacamole.tunnel.TunnelRequestService;
+import org.apache.guacamole.tunnel.websocket.sshagent.SshAgentWebSocketEndpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -88,6 +89,14 @@ public class WebSocketTunnelModule extends ServletModule implements TunnelLoader
 
             // Add configuration to container
             container.addEndpoint(config);
+
+            // Register SSH agent WebSocket endpoint for JSON terminal relay
+            ServerEndpointConfig sshAgentConfig =
+                    ServerEndpointConfig.Builder.create(SshAgentWebSocketEndpoint.class, "/ssh-ws")
+                                                .configurator(new SshAgentWebSocketEndpoint.Configurator())
+                                                .build();
+            container.addEndpoint(sshAgentConfig);
+            logger.info("SSH agent WebSocket endpoint registered at /ssh-ws");
 
         }
         catch (DeploymentException e) {
