@@ -90,9 +90,9 @@ public class UserResource {
 
         try {
             ExecResult passwdResult = execService.execute(sessionId, "cat /etc/passwd");
-            if (passwdResult.getCode() != 0) {
+            if (passwdResult.getCode() != 0 || passwdResult.getStdout() == null) {
                 return error(Response.Status.INTERNAL_SERVER_ERROR,
-                        "Failed to read /etc/passwd: " + passwdResult.getError());
+                        "Failed to read /etc/passwd: " + (passwdResult.getError() != null ? passwdResult.getError() : "unknown error"));
             }
 
             ExecResult groupResult = execService.execute(sessionId, "cat /etc/group");

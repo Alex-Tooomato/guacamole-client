@@ -88,9 +88,9 @@ public class ServiceResource {
             String cmd = "systemctl list-units --type=service --all --no-pager --no-legend";
             ExecResult result = execService.execute(sessionId, cmd);
 
-            if (result.getCode() != 0) {
+            if (result.getCode() != 0 || result.getStdout() == null) {
                 return error(Response.Status.INTERNAL_SERVER_ERROR,
-                        "Failed to list services: " + result.getError());
+                        "Failed to list services: " + (result.getError() != null ? result.getError() : "unknown error"));
             }
 
             List<ServiceInfo> services = new ArrayList<>();
@@ -158,6 +158,11 @@ public class ServiceResource {
         try {
             String cmd = "systemctl show " + name + ".service --no-pager --property=ActiveState,SubState,Description";
             ExecResult result = execService.execute(sessionId, cmd);
+
+            if (result.getStdout() == null) {
+                return error(Response.Status.INTERNAL_SERVER_ERROR,
+                        "Failed to query service: " + (result.getError() != null ? result.getError() : "unknown error"));
+            }
 
             ServiceInfo info = new ServiceInfo();
             info.setName(name);

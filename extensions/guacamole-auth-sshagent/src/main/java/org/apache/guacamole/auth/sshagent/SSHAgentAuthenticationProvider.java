@@ -118,23 +118,20 @@ public class SSHAgentAuthenticationProvider extends AbstractAuthenticationProvid
     }
 
     @Override
-    public UserContext getUserContext(AuthenticatedUser authenticatedUser)
-            throws GuacamoleException {
-
+    public Object getResource() throws GuacamoleException {
         UserResource userResource = injector.getInstance(UserResource.class);
         ServiceResource serviceResource = injector.getInstance(ServiceResource.class);
-        SSHAgentRESTResource rootResource = new SSHAgentRESTResource(userResource, serviceResource);
+        return new SSHAgentRESTResource(userResource, serviceResource);
+    }
 
+    @Override
+    public UserContext getUserContext(AuthenticatedUser authenticatedUser)
+            throws GuacamoleException {
         return new SimpleUserContext(
                 this,
                 authenticatedUser.getIdentifier(),
                 Collections.emptyMap()
-        ) {
-            @Override
-            public Object getResource() throws GuacamoleException {
-                return rootResource;
-            }
-        };
+        );
     }
 
     /**
